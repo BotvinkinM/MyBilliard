@@ -1,0 +1,37 @@
+import javax.swing.*;
+import java.awt.*;
+import java.util.ArrayList;
+
+public class MyPanel extends JPanel {
+    ArrayList<Ball> balls = new ArrayList<>();
+    Field field = new Field();
+    int frameWidth;
+    int frameHeight;
+
+    public MyPanel(ArrayList<Ball> balls, Field field, int frameWidth, int frameHeight) {
+        this.balls = balls;
+        this.field=field;
+        this.frameWidth = frameWidth;
+        this.frameHeight = frameHeight;
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        field.paint(g, frameWidth, frameHeight);
+
+        for (int i = 0; i<balls.size(); i++) {
+            balls.get(i).paint(g);
+        }
+        for(Ball ball : balls) {
+            ball.update();
+        }
+        for (int i=0; i<balls.size(); i++) {
+            for (int j=0; j<i; j++) {
+                balls.get(i).hit(balls.get(j));
+            }
+            balls.get(i).hitWall(field);
+        }
+    }
+}
