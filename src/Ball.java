@@ -3,7 +3,7 @@ import java.awt.*;
 public class Ball {
     double x;
     double y; // координаты центра
-    int size; // диаметр
+    double size; // диаметр
     double vx;
     double vy;
 
@@ -16,12 +16,25 @@ public class Ball {
     }
 
     void paint(Graphics g) {
-        g.drawOval((int) x-size/2, (int) y-size/2, size, size);
+        g.drawOval((int) (x-size/2), (int) (y-size/2), (int)size, (int)size);
     }
 
     void update() {
         x+=vx;
         y+=vy;
+        if(vx>0.00001) {
+            vx -= 1/(size/2);
+        } else if (vx<-0.00001) {
+            vx += 1/(size/2);
+        }
+        if(vy>0.00001) {
+            vy -= 1/(size/2);
+        } else if (vy<-0.00001) {
+            vy += 1/(size/2);
+        }
+
+
+        System.out.println(vx + " " + vy);
     }
 
     void hit(Ball ball) {
