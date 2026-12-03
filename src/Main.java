@@ -7,13 +7,15 @@ public class Main {
     public static void main(String[] args) {
         ArrayList<Ball> balls = new ArrayList<>();
         Field field = new Field(50, 50);
-        Ball ball1 = new Ball(250,200,80,10, 2);
+        Ball ball1 = new Ball(250,200,90,5, 6);
         Ball ball2 = new Ball(400,400,80,-2,-2);
+        Ball ball3 = new Ball(300, 675, 70, -5, -7);
         balls.add(ball1);
         balls.add(ball2);
+        balls.add(ball3);
 
         JFrame frame = new JFrame();
-        frame.setSize(1000, 1000);
+        frame.setSize(1000, 800);
         MyPanel panel = new MyPanel(balls, field, frame.getSize().width, frame.getSize().height);
         frame.add(panel);
         frame.setVisible(true);
@@ -23,6 +25,7 @@ public class Main {
             panel.frameWidth = frame.getSize().width;
             panel.frameHeight = frame.getSize().height;
             frame.repaint();
+            System.out.println(ball1.vx);
         }
     }
 }

@@ -22,19 +22,16 @@ public class Ball {
     void update() {
         x+=vx;
         y+=vy;
-        if(vx>0.00001) {
-            vx -= 1/(size/2);
-        } else if (vx<-0.00001) {
-            vx += 1/(size/2);
-        }
-        if(vy>0.00001) {
-            vy -= 1/(size/2);
-        } else if (vy<-0.00001) {
-            vy += 1/(size/2);
-        }
 
-
-        System.out.println(vx + " " + vy);
+        if ((vx * vx + vy * vy) > 0.01) {
+            double v = Math.sqrt(vx*vx+vy*vy);
+            double vNew = v - 2/size;
+            vx*=vNew/v;
+            vy*=vNew/v;
+        } else {
+            vx=0;
+            vy=0;
+        }
     }
 
     void hit(Ball ball) {
