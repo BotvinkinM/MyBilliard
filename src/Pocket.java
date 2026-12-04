@@ -12,6 +12,6 @@ public class Pocket {
     }
 
     public void paint(Graphics g) {
-        g.drawOval((int) x, (int) y, (int) size,(int) size);
+        g.drawOval((int) (x-size/2), (int) (y-size/2), (int) size,(int) size);
     }
 }

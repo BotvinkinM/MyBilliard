@@ -44,7 +44,6 @@ public class Ball {
             this.vy += ball.vy;
             ball.vy = this.vy - ball.vy;
             this.vy = this.vy - ball.vy;
-            System.out.println("BUMMMM");
         }
     }
 
@@ -54,6 +53,16 @@ public class Ball {
     }
         if(((this.y+size/2)>=(field.height+50)) || ((this.y-size/2)<=50)) {
             vy*=-1;
+        }
+    }
+
+    void CheckThePocket(Pocket pocket) {
+        if (Math.pow(this.x-pocket.x, 2)+Math.pow(this.y-pocket.y, 2)<Math.pow(pocket.size/2, 2)) {
+            this.x=-100;
+            this.y=-100;
+            this.size=0;
+            this.vx=0;
+            this.vy=0;
         }
     }
 }

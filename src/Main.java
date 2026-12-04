@@ -7,14 +7,14 @@ public class Main {
     public static void main(String[] args) {
         ArrayList<Ball> balls = new ArrayList<>();
         Field field = new Field(50, 50);
-        Ball ball1 = new Ball(250,200,50,5, 6);
-        Ball ball2 = new Ball(400,400,50,-2,-2);
-        Ball ball3 = new Ball(300, 675, 50, -5, -7);
+        Ball ball1 = new Ball(480,460,40,0, -8);
+        Ball ball2 = new Ball(300,300,40,-2,-2);
+        Ball ball3 = new Ball(300, 675, 40, -5, -7);
         balls.add(ball1);
         balls.add(ball2);
         balls.add(ball3);
 
-        ArrayList<Pocket> pockets = new ArrayList<>();
+        ArrayList<Pocket> pockets = new ArrayList<Pocket>();
         for (int i=0; i < 6; i++) {
             Pocket pocket = new Pocket(0,0,80);
             pockets.add(pocket);

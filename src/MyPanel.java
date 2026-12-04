@@ -23,11 +23,12 @@ public class MyPanel extends JPanel {
 
         field.paint(g, frameWidth, frameHeight);
 
-        for (int i = 0; i<balls.size(); i++) {
-            balls.get(i).paint(g);
-        }
         for(Ball ball : balls) {
             ball.update();
+            ball.paint(g);
+            for (Pocket pocket: pockets) {
+                ball.CheckThePocket(pocket);
+            }
         }
         for (int i=0; i<balls.size(); i++) {
             for (int j=0; j<i; j++) {
@@ -36,18 +37,18 @@ public class MyPanel extends JPanel {
             balls.get(i).hitWall(field);
         }
 
-        pockets.get(0).x=field.x-pockets.get(0).size/2;
-        pockets.get(0).y=field.y-pockets.get(0).size/2;
-        pockets.get(1).x=field.x+field.width/2-pockets.get(1).size/2;
-        pockets.get(1).y=field.y-pockets.get(1).size/2;
-        pockets.get(2).x=field.x+field.width-pockets.get(2).size/2;
-        pockets.get(2).y=field.y-pockets.get(2).size/2;
-        pockets.get(3).x=field.x+field.width-pockets.get(2).size/2;
-        pockets.get(3).y=field.y+field.height-pockets.get(2).size/2;
-        pockets.get(4).x=field.x+field.width/2-pockets.get(2).size/2;
-        pockets.get(4).y=field.y+field.height-pockets.get(2).size/2;
-        pockets.get(5).x=field.x-pockets.get(2).size/2;
-        pockets.get(5).y=field.y+field.height-pockets.get(2).size/2;
+        pockets.get(0).x=field.x;
+        pockets.get(0).y=field.y;
+        pockets.get(1).x=field.x+field.width/2;
+        pockets.get(1).y=field.y;
+        pockets.get(2).x=field.x+field.width;
+        pockets.get(2).y=field.y;
+        pockets.get(3).x=field.x+field.width;
+        pockets.get(3).y=field.y+field.height;
+        pockets.get(4).x=field.x+field.width/2;
+        pockets.get(4).y=field.y+field.height;
+        pockets.get(5).x=field.x;
+        pockets.get(5).y=field.y+field.height;
 
         for (Pocket pocket : pockets) {
             pocket.paint(g);
