@@ -7,16 +7,22 @@ public class Main {
     public static void main(String[] args) {
         ArrayList<Ball> balls = new ArrayList<>();
         Field field = new Field(50, 50);
-        Ball ball1 = new Ball(250,200,90,5, 6);
-        Ball ball2 = new Ball(400,400,80,-2,-2);
-        Ball ball3 = new Ball(300, 675, 70, -5, -7);
+        Ball ball1 = new Ball(250,200,50,5, 6);
+        Ball ball2 = new Ball(400,400,50,-2,-2);
+        Ball ball3 = new Ball(300, 675, 50, -5, -7);
         balls.add(ball1);
         balls.add(ball2);
         balls.add(ball3);
 
+        ArrayList<Pocket> pockets = new ArrayList<>();
+        for (int i=0; i < 6; i++) {
+            Pocket pocket = new Pocket(0,0,80);
+            pockets.add(pocket);
+        }
+
         JFrame frame = new JFrame();
         frame.setSize(1000, 800);
-        MyPanel panel = new MyPanel(balls, field, frame.getSize().width, frame.getSize().height);
+        MyPanel panel = new MyPanel(balls, field, frame.getSize().width, frame.getSize().height, pockets);
         frame.add(panel);
         frame.setVisible(true);
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -25,7 +31,6 @@ public class Main {
             panel.frameWidth = frame.getSize().width;
             panel.frameHeight = frame.getSize().height;
             frame.repaint();
-            System.out.println(ball1.vx);
         }
     }
 }
