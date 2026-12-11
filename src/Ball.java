@@ -6,6 +6,7 @@ public class Ball {
     double size; // диаметр
     double vx;
     double vy;
+    double mass;
 
     public Ball(int x, int y, int size, double vx, double vy) {
         this.x = x;
@@ -13,6 +14,7 @@ public class Ball {
         this.size = size;
         this.vx = vx;
         this.vy = vy;
+        this.mass=4/3*3.14*(size/2)*(size/2);
     }
 
     void paint(Graphics g) {
@@ -35,15 +37,37 @@ public class Ball {
     }
 
     void hit(Ball ball) {
-        double dx = this.x - ball.x;
-        double dy = this.y - ball.y;
+        double dx = ball.x - this.x;
+        double dy = ball.y - this.y;
+        double distance = Math.hypot(dx, dy);
+        double nx = dx/distance;
+        double ny = dy/distance;
+        double tx = -ny;
+        double ty = nx;
+        if(distance==0 || distance > this.size/2+ball.size/2) {
+            return;
+        }
         if ((int)(dx*dx+dy*dy)<=(int)((this.size/2+ball.size/2)*(this.size/2+ball.size/2))) {
-            this.vx += ball.vx;
-            ball.vx = this.vx - ball.vx;
-            this.vx = this.vx - ball.vx;
-            this.vy += ball.vy;
-            ball.vy = this.vy - ball.vy;
-            this.vy = this.vy - ball.vy;
+            double v1n=this.vx*nx+this.vy*ny;
+            double v1t=this.vx*tx+this.vy*ty;
+            double v2n=ball.vx*nx+ball.vy*ny;
+            double v2t=ball.vx*tx+ball.vy*ty;
+            if (v1n<v2n) {
+                return;
+            }
+            double v = this.mass + ball.mass;
+            double newV1n = ((this.mass-ball.mass)*v1n + 2*ball.mass*v2n)/(this.mass+ball.mass);
+            double newV2n = ((ball.mass-this.mass)*v2n + 2*this.mass*v1n)/(this.mass+ball.mass);
+            this.vx=newV1n*nx+v1t*tx;
+            this.vy=newV1n*ny+v1t*ty;
+            ball.vx=newV2n*nx+v2t*tx;
+            ball.vy=newV2n*ny+v2t*ty;
+            if((this.size/2+ball.size/2)>distance) {
+                this.x-=nx*(this.size/2+ball.size/2-distance)*(ball.mass/(this.mass+ball.mass));
+                this.y-=ny*(this.size/2+ball.size/2-distance)*(ball.mass/(this.mass+ball.mass));
+                ball.x+=nx*(this.size/2+ball.size/2-distance)*(this.mass/(this.mass+ball.mass));
+                ball.y+=ny*(this.size/2+ball.size/2-distance)*(this.mass/(this.mass+ball.mass));
+            }
         }
     }
 
@@ -58,8 +82,8 @@ public class Ball {
 
     void CheckThePocket(Pocket pocket) {
         if (Math.pow(this.x-pocket.x, 2)+Math.pow(this.y-pocket.y, 2)<Math.pow(pocket.size/2, 2)) {
-            this.x=-100;
-            this.y=-100;
+            this.x=-1000;
+            this.y=-1000;
             this.size=0;
             this.vx=0;
             this.vy=0;

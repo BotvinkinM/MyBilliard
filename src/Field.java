@@ -15,8 +15,8 @@ public class Field {
     }
 
     void paint(Graphics g, int frameWidth, int frameHeight) {
-        this.width = frameWidth - 100;
-        this.height = frameHeight - 100;
+        this.width = frameWidth - 150;
+        this.height = frameHeight - 150;
         g.drawRect(x,y, (int) width,(int) height);
     }
 }
