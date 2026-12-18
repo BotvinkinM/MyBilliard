@@ -7,8 +7,8 @@ public class Main {
     public static void main(String[] args) {
         ArrayList<Ball> balls = new ArrayList<>();
         Field field = new Field(50, 50);
-        Ball ball1 = new Ball(480,200,40,7, 0);
-        Ball ball2 = new Ball(300,300,40,5,-12);
+        Ball ball1 = new Ball(200,300,40,20, 0, 5);
+        Ball ball2 = new Ball(400,300,40,0,0, 0);
         balls.add(ball1);
         balls.add(ball2);
 
